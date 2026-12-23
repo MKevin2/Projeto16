@@ -130,37 +130,62 @@ function renderizarLugares() {
 
 renderizarLugares();
 
-
 // ==========================================
-// CÁPSULA DO TEMPO
+// 5. CÁPSULA DO TEMPO (COM "LER MAIS")
 // ==========================================
 function renderizarCapsula() {
     const abas = document.getElementById("capsula-abas");
     const card = document.getElementById("capsula-card");
     if (!abas || !card || typeof declaracoesAnuais === "undefined") return;
 
-    const mostrarAno = (idx) => {
+    const LIMITE_CARACTERES = 320; // Altere aqui o máximo de caracteres visível
+
+    const mostrarAno = (idx, expandido = false) => {
         const item = declaracoesAnuais[idx];
+        const textoCompleto = item.texto.trim();
+        const precisaCortar = textoCompleto.length > LIMITE_CARACTERES;
+
         document.querySelectorAll(".capsula-aba").forEach((b, i) => {
             b.classList.toggle("ativo", i === idx);
         });
+
+        let textoExibido = textoCompleto;
+        if (precisaCortar && !expandido) {
+            // Corta sem partir a última palavra ao meio
+            const corte = textoCompleto.slice(0, LIMITE_CARACTERES);
+            textoExibido = corte.slice(0, corte.lastIndexOf(" ")) + "...";
+        }
+
         card.innerHTML = `
             <span class="capsula-data">${item.data}</span>
             <h3>${item.titulo}</h3>
-            <p>${item.texto}</p>
+            <p class="capsula-texto">${textoExibido}</p>
+            ${precisaCortar ? `
+                <button type="button" class="capsula-ler-mais" id="btn-ler-mais">
+                    ${expandido ? "Ler menos ▲" : "Ler declaração completa ▼"}
+                </button>
+            ` : ""}
         `;
+
+        const btn = document.getElementById("btn-ler-mais");
+        if (btn) {
+            btn.addEventListener("click", () => {
+                mostrarAno(idx, !expandido);
+            });
+        }
     };
 
+    abas.innerHTML = "";
     declaracoesAnuais.forEach((item, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "capsula-aba";
         btn.textContent = item.ano;
-        btn.addEventListener("click", () => mostrarAno(idx));
+        btn.addEventListener("click", () => mostrarAno(idx, false));
         abas.appendChild(btn);
     });
 
-    if (declaracoesAnuais.length > 0) mostrarAno(0);
+    if (declaracoesAnuais.length > 0) mostrarAno(0, false);
 }
 
 renderizarCapsula();
