@@ -984,7 +984,7 @@ footer p {
 
 /* CÁPSULA DO TEMPO */
 #Capsula {
-    padding: 2em 20px 5em 20px;
+    padding: 0em 20px 6em 20px;
     background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
     display: flex;
@@ -1012,11 +1012,12 @@ footer p {
 }
 
 .capsula-aba {
-    padding: 20px 20px;
-    border-radius: 25px;
+    padding: 12px 26px;
+    border-radius: 30px;
     border: 2px solid #c21c15;
     background: transparent;
     color: #c21c15;
+    font-size: 1.15rem;
     font-weight: bold;
     cursor: pointer;
     transition: 0.25s ease;
