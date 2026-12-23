@@ -35,42 +35,6 @@ a{
     font-size: 18px;
 }
 
-/*HEADER*/
-header {
-    background: rgba(253, 253, 255, 0.95);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    box-shadow: 0px 4px 20px #1d0e6213;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 5em;
-    padding: 0 24px;
-    box-sizing: border-box;
-    z-index: 1000;
-    display: flex;
-    flex-wrap: nowrap; /* Impede que os itens quebrem para outra linha */
-    justify-content: space-between; /* Logótipo à esquerda, hambúrguer à direita */
-    align-items: center;
-}
-
-header .logo {
-    display: flex;
-    align-items: center;
-    position: relative;
-    z-index: 1002;
-}
-
-header #title {
-    width: 3em;
-}
-
-header #font {
-    width: 15em;
-    margin-left: 15px;
-}
-
 /*BARRA DE PROGRESSO DE LEITURA*/
 #barra-progresso {
     position: fixed;
@@ -83,32 +47,101 @@ header #font {
     transition: width 0.08s linear;
 }
 
-/*MENU HAMBÚRGUER*/
-.menu-toggle {
-    display: flex; /* Sempre visível */
-    flex-direction: column;
+/* ==========================================
+   HEADER (FLUTUANTE / GLASSMORPHISM)
+========================================== */
+header {
+    background: rgba(253, 253, 255, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(255, 200, 198, 0.7);
+    box-shadow: 0 8px 32px rgba(194, 28, 21, 0.12);
+    
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1100px;
+    height: 4.5em;
+    padding: 0 24px;
+    border-radius: 50px;
+    box-sizing: border-box;
+    
+    z-index: 1000;
+    display: flex;
+    flex-wrap: nowrap;
     justify-content: space-between;
-    width: 30px;
-    height: 22px;
-    background: transparent;
-    border: none;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 1002;
+}
+
+header #title {
+    width: 2.8em;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+header #title:hover {
+    transform: scale(1.08) rotate(-4deg);
+}
+
+header #font {
+    width: 12.5em;
+    margin-left: 0;
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+}
+
+/* ==========================================
+   BOTÃO MENU HAMBÚRGUER
+========================================== */
+.menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    background: rgba(255, 200, 198, 0.25);
+    border: 1.5px solid rgba(194, 28, 21, 0.2);
+    border-radius: 50%;
     cursor: pointer;
     padding: 0;
-    z-index: 1050;
+    position: relative;
+    z-index: 1002;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.menu-toggle:hover {
+    background: rgba(255, 200, 198, 0.5);
+    transform: scale(1.05);
 }
 
 .menu-toggle span {
     display: block;
-    width: 100%;
-    height: 3px;
+    width: 20px;
+    height: 2.5px;
     background-color: #c21c15;
     border-radius: 3px;
-    transition: transform 0.3s ease, opacity 0.3s ease;
+    transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
-/* Animação para virar um "X" quando aberto */
 .menu-toggle.ativo span:nth-child(1) {
-    transform: translateY(9.5px) rotate(45deg);
+    transform: translateY(7.5px) rotate(45deg);
 }
 
 .menu-toggle.ativo span:nth-child(2) {
@@ -116,85 +149,55 @@ header #font {
 }
 
 .menu-toggle.ativo span:nth-child(3) {
-    transform: translateY(-9.5px) rotate(-45deg);
+    transform: translateY(-7.5px) rotate(-45deg);
 }
 
-/* Lista suspensa escondida por padrão em qualquer tamanho de tela */
+/* ==========================================
+   MENU SUSPENSO (CARD FLUTUANTE)
+========================================== */
 header nav {
     position: absolute;
-    top: 5em;
-    left: 0;
-    width: 100%;
-}
-
-header .menu {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    background-color: rgba(253, 253, 255, 0.97);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    padding: 15px 0 20px 0;
-    gap: 12px;
-    box-shadow: 0 10px 25px rgba(29, 14, 98, 0.08);
-}
-
-header .menu.aberto {
-    display: flex;
-}
-
-header .menu li a {
-    font-size: 16px;
-    padding: 6px 12px;
-}
-
-/*MENU SUSPENSO ESTILIZADO*/
-header nav {
-    position: absolute;
-    top: 5em;
-    left: 0;
-    width: 100%;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 260px;
     z-index: 1001;
 }
 
 header .menu {
     display: none;
     flex-direction: column;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
-    background: linear-gradient(180deg, rgba(253, 253, 255, 0.96) 0%, rgba(255, 240, 240, 0.97) 100%);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    padding: 20px 16px 26px 16px;
-    gap: 10px;
-    box-shadow: 0 12px 30px rgba(194, 28, 21, 0.14);
-    border-bottom: 2px solid #ffc8c6;
+    background: rgba(253, 253, 255, 0.96);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 14px;
+    gap: 8px;
+    border-radius: 22px;
+    border: 1.5px solid rgba(255, 200, 198, 0.8);
+    box-shadow: 0 14px 36px rgba(194, 28, 21, 0.16);
     box-sizing: border-box;
 }
 
 header .menu.aberto {
     display: flex;
-    animation: menuDescer 0.25s ease-out;
+    animation: menuFlutuar 0.22s ease-out;
 }
 
-@keyframes menuDescer {
+@keyframes menuFlutuar {
     from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateY(-8px) scale(0.97);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateY(0) scale(1);
     }
 }
 
 header .menu li {
     background-color: transparent;
     width: 100%;
-    max-width: 280px;
-    display: flex;
-    justify-content: center;
 }
 
 header .menu li a {
@@ -202,34 +205,61 @@ header .menu li a {
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 12px 20px;
-    border-radius: 25px;
-    font-size: 16px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    font-size: 15px;
     font-weight: 700;
     color: #c21c15;
-    background-color: rgba(255, 255, 255, 0.85);
-    border: 2px solid rgba(255, 200, 198, 0.7);
-    box-shadow: 0 4px 12px rgba(255, 173, 173, 0.25);
-    transition: all 0.25s ease;
+    background-color: transparent;
+    border: 1.5px solid transparent;
+    transition: all 0.2s ease;
     box-sizing: border-box;
 }
 
 header .menu li a:hover {
     background-color: #c21c15;
-    border-color: #c21c15;
     color: #FDFDFF;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(194, 28, 21, 0.3);
+    transform: translateX(3px);
 }
 
 header .menu li a #home-icon {
-    width: 22px;
-    height: 22px;
-    transition: filter 0.25s ease;
+    width: 20px;
+    height: 20px;
+    transition: filter 0.2s ease;
 }
 
 header .menu li a:hover #home-icon {
     filter: brightness(0) invert(1);
+}
+
+/* ==========================================
+   MOBILE: APENAS "MS" E HAMBÚRGUER
+========================================== */
+@media (max-width: 767px) {
+    header {
+        top: 10px;
+        width: 90%;
+        height: 4em;
+        padding: 0 14px 0 18px;
+    }
+
+    /* Esconde a logo de texto "Matheus e Suelen" */
+    header #title {
+        width: 2.3em;
+    }
+
+    /* Mantém visível, centralizado e menor no celular */
+    header #font {
+        display: block;
+        width: 9.5em; /* Ajuste aqui se quiser um pouco maior ou menor */
+        max-width: 52vw; /* Garante que nunca encoste no MS ou no menu em telas bem estreitas */
+    }
+
+    header nav {
+        width: 100%;
+        left: 0;
+        right: auto;
+    }
 }
 
 /*Home*/
@@ -891,14 +921,29 @@ footer p {
 
 /* Responsividade (Celular) */
 @media (max-width: 767px) {
+    #Timeline {
+        padding: 3em 0;
+        overflow-x: hidden; /* Evita rolagem horizontal */
+    }
+
+    #Timeline h2 {
+        font-size: 1.6rem;
+        padding: 0 15px;
+        margin-bottom: 1.5em;
+    }
+
+    .timeline-container {
+        padding: 0 12px;
+    }
+
     .timeline-container::after {
-        left: 31px;
+        left: 22px;
     }
 
     .timeline-item {
         width: 100%;
-        padding-left: 65px;
-        padding-right: 15px;
+        padding: 10px 8px 10px 48px;
+        box-sizing: border-box;
     }
 
     .timeline-item.esquerda,
@@ -909,7 +954,23 @@ footer p {
 
     .timeline-item.esquerda::after,
     .timeline-item.direita::after {
-        left: 20px;
+        left: 11px;
+        width: 14px;
+        height: 14px;
+        top: 22px;
+    }
+
+    .timeline-content {
+        padding: 16px 18px;
+    }
+
+    .timeline-content h3 {
+        font-size: 1.15rem;
+    }
+
+    .timeline-content p {
+        font-size: 0.95rem;
+        line-height: 1.5;
     }
 }
 
@@ -1129,7 +1190,7 @@ footer p {
 #Tempo {
     width: 100%;
     height: auto;
-    padding: 8em 20px;
+    padding: 6em 20px;
     box-sizing: border-box;
     background: linear-gradient(135deg, #c21c15 0%, #6e0c0a 55%, #3d0505 100%);
     box-shadow: 0px -5px 30px #ffadad;
@@ -1153,10 +1214,10 @@ footer p {
 .tempo-subtitulo {
     color: #ffc8c6;
     background: transparent;
-    font-size: 0.95rem;
+    font-size: 1rem;
     letter-spacing: 1px;
     text-transform: uppercase;
-    margin: 0 0 2.5em 0;
+    margin: 0 0 2em 0;
     opacity: 0.9;
 }
 
@@ -1192,7 +1253,7 @@ footer p {
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-size: 3.2rem;
+    font-size: 4rem;
     font-weight: 800;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
@@ -1212,7 +1273,7 @@ footer p {
 }
 
 #Tempo .titulo {
-    font-size: 0.85rem;
+    font-size: 2rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 2px;
@@ -1226,10 +1287,6 @@ footer p {
         padding: 3.5em 16px;
     }
 
-    #Tempo h2 {
-        font-size: 1.6em;
-    }
-
     #Tempo .contador {
         gap: 12px;
     }
@@ -1241,11 +1298,11 @@ footer p {
     #Tempo .tempo > div {
         padding: 18px 8px;
         border-radius: 14px;
-        font-size: 2rem;
+        font-size: 3rem;
     }
 
     #Tempo .titulo {
-        font-size: 0.65rem;
+        font-size: 1rem;
         letter-spacing: 1px;
         margin-top: 6px;
     }
