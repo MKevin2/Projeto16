@@ -618,6 +618,7 @@ header .menu li a:hover #home-icon {
     cursor: pointer;
     transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
     font-family: inherit;
+    font-size: 16px; 
 }
 
 .lugar-card:hover {
@@ -678,19 +679,45 @@ header .menu li a:hover #home-icon {
     transform: translateY(-1%);
 }
 
-/* Responsividade */
 @media (max-width: 767px) {
     #Inicio {
         padding: 3em 15px;
     }
 
     #Inicio h2 {
-        font-size: 1.6em;
+        font-size: 1.8rem;
+    }
+
+    #Inicio .lugares-subtitulo {
+        font-size: 1.05rem;
     }
 
     .lugares-lista,
     #Inicio iframe {
         width: 95%;
+    }
+
+    /* Fontes confortáveis para leitura no celular */
+    .lugar-card {
+        padding: 18px;
+        font-size: 16px;
+    }
+
+    .lugar-card .lugar-ordem {
+        font-size: 0.9rem;
+    }
+
+    .lugar-card strong {
+        font-size: 1.35rem;
+    }
+
+    .lugar-card small {
+        font-size: 0.95rem;
+    }
+
+    .lugar-card p {
+        font-size: 1.05rem;
+        line-height: 1.45;
     }
 
     #Inicio iframe {
@@ -746,7 +773,7 @@ footer p {
 
 @media (max-width: 509px) {
     footer {
-        height: 16em;
+        height: 18em;
     }
     
 }
