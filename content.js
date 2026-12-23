@@ -53,22 +53,22 @@ const listaSonhos = [
 const perguntasQuiz = [
     {
         pergunta: "Onde nós começamos a namorar?",
-        opcoes: ["Shopping VillaLobos", "Bourbon Shopping São Paulo", "Avenida Paulista", "Parque Ibirapuera"],
+        opcoes: ["Shopping Villa-Lobos", "Bourbon Shopping São Paulo", "Avenida Paulista", "Parque Ibirapuera"],
         correta: 1
     },
     {
         pergunta: "Qual música marcou o início do nosso namoro?",
-        opcoes: ["Perfect", "Until I Found You", "A Thousand Years", "All of Me"],
-        correta: 1
+        opcoes: ["Until I Found You", "Perfect", "A Thousand Years", "All of Me"],
+        correta: 0
     },
     {
-        pergunta: "Em que data foi oficializado o nosso namoro?",
-        opcoes: ["31 de Dezembro de 2022", "16 de Janeiro de 2023", "12 de Junho de 2023", "14 de Fevereiro de 2023"],
-        correta: 1
+        pergunta: "Em que dia te entreguei a aliança?",
+        opcoes: ["31 de Dezembro de 2022", "16 de Janeiro de 2023", "28 de Janeiro de 2023", "02 de Fevereiro de 2023"],
+        correta: 3
     },
     {
-        pergunta: "Onde assistimos ao concerto Candlelight?",
-        opcoes: ["MASP", "Japan House", "Unibes Cultural", "MIS Experience"],
+        pergunta: "Quantos anos nós tinhamos quando iniciamos o namoro?",
+        opcoes: ["17 e 20 anos", "17 e 19 anos", "16 e 19 anos", "18 e 21 anos"],
         correta: 2
     }
 ];

@@ -1097,12 +1097,19 @@ header .menu li a:hover #home-icon {
 
 /* QUIZ */
 #Quiz {
-    padding: 2em 20px 5em 20px;
+    padding: 1.5em 20px 5em 20px;
     background-color: #FDFDFF;
     display: flex;
     flex-direction: column;
     align-items: center;
     box-shadow: 0px -5px 30px #ffadad;
+}
+
+.quiz-resultado {
+    font-size: 1.2rem;
+    color: #333;
+    background: transparent;
+    margin-bottom: 1.5em;
 }
 
 .quiz-box {
@@ -1119,25 +1126,26 @@ header .menu li a:hover #home-icon {
 .quiz-progresso {
     color: #c21c15;
     font-weight: bold;
-    font-size: 0.9em;
+    font-size: 1.2rem;
 }
 
 .quiz-opcoes {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 15px;
     margin-top: 1.5em;
 }
 
 .quiz-opcao, .quiz-btn-reiniciar {
     padding: 12px 18px;
-    border-radius: 10px;
-    border: 2px solid #ffc8c6;
+    border-radius: 30px;
+    border: 3px solid #ffc8c6;
+    font-size: 1.1rem;
     background: #FDFDFF;
-    color: #141414;
+    color: #c21c15;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: 0.5s ease;
 }
 
 .quiz-opcao:hover, .quiz-btn-reiniciar:hover {
@@ -1256,7 +1264,7 @@ header .menu li a:hover #home-icon {
 /* Responsividade (Celular) */
 @media (max-width: 600px) {
     #Tempo {
-        padding: 3.5em 16px;
+        padding: 3em 20px 4.5em 20px;
     }
 
     #Tempo .contador {
