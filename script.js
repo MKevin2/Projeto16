@@ -1,7 +1,6 @@
 // ==========================================
-// 1. CARROSSEL DINÂMICO
+// CARROSSEL DINÂMICO
 // ==========================================
-// Ordem exata das imagens: 1, depois de 24 até 2
 const totalFotos = 24;
 const ordemFotos = [1, ...Array.from({ length: totalFotos - 1 }, (_, i) => totalFotos - i)];
 
@@ -20,7 +19,7 @@ function renderizarCarrossel() {
         const img = document.createElement("img");
         img.src = `img/${numero}.png`;
         img.alt = `Imagem ${idx + 1}`;
-        // A primeira foto carrega imediato; as outras sob demanda
+
         img.loading = idx === 0 ? "eager" : "lazy";
 
         slide.appendChild(img);
@@ -52,11 +51,10 @@ function reiniciarTransicaoAutomatica() {
     intervaloCarrossel = setInterval(() => moverSlide(1), 5000);
 }
 
-// Renderiza as imagens assim que o script carrega
 renderizarCarrossel();
 
 // ==========================================
-// 2. CONTADOR DE TEMPO JUNTOS
+// CONTADOR DE TEMPO JUNTOS
 // ==========================================
 function calcularTempo() {
     // Data inicial: 16 de Janeiro de 2023
@@ -90,12 +88,11 @@ function calcularTempo() {
     document.getElementById('segundos').innerHTML = `${segundos}<div class="titulo">Segundos</div>`;
 }
 
-// Executa imediatamente ao abrir a página e depois a cada 1 segundo
 calcularTempo();
 setInterval(calcularTempo, 1000);
 
 // ==========================================
-// 4. NOSSOS LUGARES (MAPA INTERATIVO)
+// NOSSOS LUGARES (MAPA INTERATIVO)
 // ==========================================
 function renderizarLugares() {
     const lista = document.getElementById("lugares-lista");
@@ -135,7 +132,7 @@ renderizarLugares();
 
 
 // ==========================================
-// 5. CÁPSULA DO TEMPO
+// CÁPSULA DO TEMPO
 // ==========================================
 function renderizarCapsula() {
     const abas = document.getElementById("capsula-abas");
@@ -169,7 +166,7 @@ function renderizarCapsula() {
 renderizarCapsula();
 
 // ==========================================
-// 6. LISTA DE SONHOS
+// LISTA DE SONHOS
 // ==========================================
 function renderizarSonhos() {
     const lista = document.getElementById("sonhos-lista");
@@ -194,7 +191,7 @@ function renderizarSonhos() {
 renderizarSonhos();
 
 // ==========================================
-// 7. QUIZ DO CASAL
+// QUIZ DO CASAL
 // ==========================================
 let quizIndice = 0;
 let quizPontos = 0;
@@ -239,7 +236,7 @@ function reiniciarQuiz() {
 renderizarQuiz();
 
 // ==========================================
-// 8. ANIMAÇÕES SUAVES AO ROLAR (SCROLL REVEAL)
+// ANIMAÇÕES SUAVES AO ROLAR (SCROLL REVEAL)
 // ==========================================
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

@@ -35,9 +35,7 @@ a{
     font-size: 18px;
 }
 
-/* ==========================================
-   HEADER
-========================================== */
+/*HEADER*/
 header {
     background: rgba(253, 253, 255, 0.95);
     backdrop-filter: blur(8px);
@@ -73,9 +71,7 @@ header #font {
     margin-left: 15px;
 }
 
-/* ==========================================
-   BARRA DE PROGRESSO DE LEITURA
-========================================== */
+/*BARRA DE PROGRESSO DE LEITURA*/
 #barra-progresso {
     position: fixed;
     top: 0;
@@ -87,9 +83,7 @@ header #font {
     transition: width 0.08s linear;
 }
 
-/* ==========================================
-   MENU HAMBÚRGUER (TODAS AS TELAS)
-========================================== */
+/*MENU HAMBÚRGUER*/
 .menu-toggle {
     display: flex; /* Sempre visível */
     flex-direction: column;
@@ -155,9 +149,7 @@ header .menu li a {
     padding: 6px 12px;
 }
 
-/* ==========================================
-   MENU SUSPENSO ESTILIZADO
-========================================== */
+/*MENU SUSPENSO ESTILIZADO*/
 header nav {
     position: absolute;
     top: 5em;
@@ -197,7 +189,6 @@ header .menu.aberto {
     }
 }
 
-/* Remove o fundo branco herdado da regra global "li" */
 header .menu li {
     background-color: transparent;
     width: 100%;
@@ -231,14 +222,12 @@ header .menu li a:hover {
     box-shadow: 0 6px 16px rgba(194, 28, 21, 0.3);
 }
 
-/* Deixa o ícone de Home mais nítido dentro do botão */
 header .menu li a #home-icon {
     width: 22px;
     height: 22px;
     transition: filter 0.25s ease;
 }
 
-/* Inverte a cor do ícone preto para branco ao passar o mouse */
 header .menu li a:hover #home-icon {
     filter: brightness(0) invert(1);
 }
@@ -303,7 +292,6 @@ header .menu li a:hover #home-icon {
     background-color: rgba(0, 0, 0, 0.8);
 }
 
-/*Define a responsividade dependendo do tamanho de tela*/
 @media (max-width: 509px){
     #Home{
         height: 44vh;
@@ -573,14 +561,12 @@ header .menu li a:hover #home-icon {
     }
 }
 
-/* ==========================================
-   Nossos Lugares (#Inicio)
-========================================== */
+/*Nossos Lugares (#Inicio)*/
 #Inicio {
     background: linear-gradient(130deg, #c21c15 14%, rgb(88, 7, 7) 100%);
     width: 100%;
     height: auto;
-    padding: 4em 20px;
+    padding: 6em 20px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -616,7 +602,7 @@ header .menu li a:hover #home-icon {
 .lugares-lista {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
+    gap: 20px;
     width: 80%;
     max-width: 1000px;
     margin-bottom: 2em;
@@ -648,10 +634,10 @@ header .menu li a:hover #home-icon {
 
 .lugar-card .lugar-ordem {
     display: inline-block;
-    font-size: 0.8em;
+    font-size: 0.85em;
     font-weight: bold;
     color: #ffc8c6;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
 }
 
 .lugar-card.ativo .lugar-ordem {
@@ -660,19 +646,19 @@ header .menu li a:hover #home-icon {
 
 .lugar-card strong {
     display: block;
-    font-size: 1.05em;
+    font-size: 1.5em;
     margin-bottom: 2px;
 }
 
 .lugar-card small {
     display: block;
     opacity: 0.85;
-    margin-bottom: 6px;
+    margin-bottom: 10px;
 }
 
 .lugar-card p {
     background: transparent;
-    font-size: 0.88em;
+    font-size: 1.2em;
     line-height: 1.4;
     margin: 0;
 }
@@ -715,7 +701,7 @@ header .menu li a:hover #home-icon {
 /*Footer*/
 footer {
     width: 100%;
-    height: 16em;
+    height: 20em;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -1112,9 +1098,7 @@ footer p {
     transform: translateY(0);
 }
 
-/* ==========================================
-   Tempo Juntos (#Tempo)
-========================================== */
+/*Tempo Juntos (#Tempo) */
 #Tempo {
     width: 100%;
     height: auto;
