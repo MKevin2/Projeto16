@@ -7,146 +7,63 @@
     <link rel="icon" href="img/MS.png"/>
     <title>Matheus & Suelen</title>
 </head>
+
 <body>
+    <div id="barra-progresso"></div>
+
     <header>
         <div class="logo">
             <a href="#Projeto"><img id="title" src="img/MS.png" alt="font"></a>
             <a href="#Home"><img id="font" src="img/masu.png" alt="font"></a>
         </div>
+
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <nav>
-            <ul class="menu">
-                <li><a href="#Home"><img id="home-icon" src="img/homepage_black.png" alt=""></a></li>
+            <ul class="menu" id="menu-lista">
+                <li><a href="#Timeline">Timeline</a></li>
                 <li><a href="#Tempo">Tempo</a></li>
-                <li><a href="#Sobre">Declaração</a></li>
                 <li><a href="#Musica">Música</a></li>
-                <li><a href="#Projeto">Projeto</a></li>
-                <li><a href="#Inicio">Início</a></li>
+                <li><a href="#Inicio">Lugares</a></li>
+                <li><a href="#Capsula">Cápsula do Tempo</a></li>
+                <li><a href="#Quiz">Quiz</a></li>
+                <li><a href="#Sonhos">Sonhos</a></li>
             </ul>
         </nav>
     </header>
 
     <section id="Home">
         <div class="carrossel">
-            <div class="carrossel-container">
-                <div class="carrossel-slide">
-                    <img src="img/1.png" alt="Imagem 1">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/24.png" alt="Imagem 2">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/23.png" alt="Imagem 3">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/22.png" alt="Imagem 4">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/21.png" alt="Imagem 5">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/20.png" alt="Imagem 6">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/19.png" alt="Imagem 7">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/18.png" alt="Imagem 8">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/17.png" alt="Imagem 9">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/16.png" alt="Imagem 10">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/15.png" alt="Imagem 11">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/14.png" alt="Imagem 12">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/13.png" alt="Imagem 13">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/12.png" alt="Imagem 14">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/11.png" alt="Imagem 15">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/10.png" alt="Imagem 16">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/9.png" alt="Imagem 17">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/8.png" alt="Imagem 18">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/7.png" alt="Imagem 19">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/6.png" alt="Imagem 20">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/5.png" alt="Imagem 21">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/4.png" alt="Imagem 22">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/3.png" alt="Imagem 23">
-                </div>
-                <div class="carrossel-slide">
-                    <img src="img/2.png" alt="Imagem 24">
-                </div>
-            </div>
-        
-            <!-- Seta de navegação para trás -->
+            <div class="carrossel-container" id="carrossel-container"></div>
             <button class="prev" onclick="moverSlide(-1)">&#10094;</button>
-            <!-- Setas de navegação para frente -->
             <button class="next" onclick="moverSlide(1)">&#10095;</button>
         </div>
-        
-        <!-- Código para chamar as funcções presentes no "script.js" -->
-        <script src="script.js"></script>
+    </section>   
+
+    <section id="Timeline">
+        <h2>Timeline da Nossa <span>História:</span></h2>
+        <div class="timeline-container" id="timeline-container"></div>
     </section>
-    
+
     <section id="Tempo">
-        <h2>Contagem de tempo<span>‎ juntos!</span></h2>
+        <h2>Contagem de tempo <span>juntos!</span></h2>
+        <p class="tempo-subtitulo">Desde <span style="color: #fff">16 de Janeiro de 2023</span></p>
         <div class="contador" id="contador">
             <div class="tempo">
-                <div id="anos">
-                    0
-                    <div class="titulo">Anos</div>
-                </div>
-                <div id="meses">
-                    0
-                    <div class="titulo">Meses</div>
-                </div>
-                <div id="dias">
-                    0
-                    <div class="titulo">Dias</div>
-                </div>
+                <div id="anos">0<div class="titulo">Anos</div></div>
+                <div id="meses">0<div class="titulo">Meses</div></div>
+                <div id="dias">0<div class="titulo">Dias</div></div>
             </div>
             <div class="tempo">
-                <div id="horas">
-                    0
-                    <div class="titulo">Horas</div>
-                </div>
-                <div id="minutos">
-                    0
-                    <div class="titulo">Minutos</div>
-                </div>
-                <div id="segundos">
-                    0
-                    <div class="titulo">Segundos</div>
-                </div>
+                <div id="horas">0<div class="titulo">Horas</div></div>
+                <div id="minutos">0<div class="titulo">Minutos</div></div>
+                <div id="segundos">0<div class="titulo">Segundos</div></div>
             </div>
         </div>
-
-        <!-- Código para chamar as funcções presentes no "script.js" -->
-        <script src="script.js"></script>
     </section>
 
     <section id="Sobre">
@@ -174,19 +91,48 @@
         <h2><span>Until I Found You</span>, Stephen Sanchez.</h2>
     </section>
 
-    <section id="Projeto">
-        <h2> Projeto <span>‎Casamento!</span></h2>
-        <div class="client-containers">
-            <div class="client-1">
-                <img src="img/m_e_s.png" width="1125px" height="375px" alt="Matheus & Suelen">
-            </div>
+    <!-- CÁPSULA DO TEMPO -->
+    <section id="Capsula" class="reveal">
+        <h2>Cápsula do <span>Tempo</span></h2>
+        <p class="secao-subtitulo">Uma declaração para cada ano da nossa história</p>
+        <div class="capsula-abas" id="capsula-abas"></div>
+        <div class="capsula-card" id="capsula-card"></div>
+    </section>
+
+    <!-- LISTA DE SONHOS / BUCKET LIST -->
+    <section id="Sonhos" class="reveal">
+        <h2>Lista de <span>Sonhos</span></h2>
+        <p class="secao-subtitulo">NOSSAS METAS RUMO AO CASAMENTO</p>
+        <div class="sonhos-progresso">
+            <div class="sonhos-barra" id="sonhos-barra"></div>
         </div>
+        <p class="sonhos-resumo" id="sonhos-resumo"></p>
+        <ul class="sonhos-lista" id="sonhos-lista"></ul>
+    </section>
+
+    <!-- QUIZ DO CASAL -->
+    <section id="Quiz" class="reveal">
+        <h2>Quiz do <span>Casal</span></h2>
+        <div class="quiz-box" id="quiz-box"></div>
     </section>
 
     <section id="Inicio">
-        <h2>Onde nós começamos a <span>‎namorar?</span></h2>
-        <br>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3658.17665776278!2d-46.68392122542345!3d-23.52614776029804!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce57e2bc640173%3A0x781d8851e4b1d41e!2sBourbon%20Shopping%20S%C3%A3o%20Paulo!5e0!3m2!1spt-BR!2sbr!4v1735568696201!5m2!1spt-BR!2sbr" width="600" height="500" style="border:4px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <h2>Nossos <span>Lugares</span></h2>
+        <p class="lugares-subtitulo">Clique em um lugar que já visitamos para ver no mapa</p>
+
+        <!-- Cards gerados dinamicamente -->
+        <div class="lugares-lista" id="lugares-lista"></div>
+
+        <iframe
+            id="mapa-lugar"
+            src=""
+            width="600"
+            height="450"
+            style="border: 0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
     </section>
 
     <footer>
@@ -195,8 +141,14 @@
                 <img id="logomarca" src="img/MS.png">
             </div>
             <hr>
-            <p>Todos os direitos reservados,<br>©2025 Matheus & Suelen.</p>
+            <p>Todos os direitos reservados,<br>©2026 Matheus & Suelen.</p>
         </div>
     </footer>
+    
+    <script src="dates.js"></script>
+    <script src="locates.js"></script>
+    <script src="content.js"></script>
+    <script src="script.js"></script>
+    
 </body>
 </html>
