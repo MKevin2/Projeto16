@@ -715,12 +715,15 @@ header .menu li a:hover #home-icon {
     }
 }
 
-/* Timeline */
+/* ==========================================
+   Timeline
+========================================== */
 #Timeline {
     width: 100%;
-    padding: 4em 20px 5em 20px;
+    padding: 2em 20px 4.5em 20px;
     background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
+    box-sizing: border-box;
 }
 
 #Timeline h2 {
@@ -736,9 +739,10 @@ header .menu li a:hover #home-icon {
 
 .timeline-container {
     position: relative;
-    max-width: 1000px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 20px;
+    box-sizing: border-box;
 }
 
 /* Linha vertical central */
@@ -756,22 +760,21 @@ header .menu li a:hover #home-icon {
 
 /* Bloco de cada evento */
 .timeline-item {
-    padding: 15px 40px;
     position: relative;
     width: 50%;
     box-sizing: border-box;
 }
 
-/* Bolinha vermelha na linha */
+/* Bolinha vermelha centralizada na linha */
 .timeline-item::after {
     content: '';
     position: absolute;
     width: 18px;
     height: 18px;
-    right: -11px;
     background-color: #c21c15;
     border: 3px solid #ffc8c6;
-    top: 25px;
+    top: 50%;
+    transform: translateY(-50%);
     border-radius: 50%;
     z-index: 1;
 }
@@ -780,88 +783,124 @@ header .menu li a:hover #home-icon {
 .timeline-item.esquerda {
     left: 0;
     text-align: right;
-    padding: 15px 40px 15px 15px; /* 40px de distância da linha central */
+    padding: 12px 38px 12px 10px;
 }
 
 .timeline-item.direita {
     left: 50%;
     text-align: left;
-    padding: 15px 15px 15px 40px; /* 40px de distância da linha central */
+    padding: 12px 10px 12px 38px;
 }
 
-/* Centraliza a bolinha perfeitamente na linha de 4px */
 .timeline-item.esquerda::after {
     right: -12px;
+    left: auto;
 }
 
 .timeline-item.direita::after {
     left: -12px;
+    right: auto;
 }
 
-/* Card de conteúdo */
+/* Card clicável */
 .timeline-content {
-    padding: 20px 25px;
+    padding: 16px 22px;
     background-color: #ffffff;
     border-radius: 12px;
     box-shadow: 0px 6px 20px rgba(255, 173, 173, 0.45);
     border-top: 4px solid #c21c15;
-    transition: transform 0.5s ease;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .timeline-content:hover {
-    transform: translateY(-4px);
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 24px rgba(194, 28, 21, 0.2);
+}
+
+/* Cabeçalho com data + setinha próximas e sem quebrar linha */
+.timeline-header {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.timeline-item.esquerda .timeline-header {
+    flex-direction: row-reverse;
 }
 
 .timeline-data {
     display: inline-block;
-    font-size: 0.9em;
-    font-weight: bold;
+    font-size: 1.15rem;
+    font-weight: 700;
     color: #c21c15;
-    margin-bottom: 6px;
+    margin: 0;
 }
 
-.timeline-content h3 {
-    margin: 0 0 8px 0;
-    font-size: 1.25em;
+.timeline-seta {
+    font-size: 0.8rem;
+    color: #c21c15;
+    transition: transform 0.3s ease;
+}
+
+.timeline-content.aberto .timeline-seta {
+    transform: rotate(180deg);
+}
+
+/* Conteúdo escondido por padrão */
+.timeline-detalhes {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+}
+
+/* Conteúdo revelado ao clicar */
+.timeline-content.aberto .timeline-detalhes {
+    max-height: 350px;
+    opacity: 1;
+    margin-top: 12px;
+}
+
+.timeline-detalhes h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.25rem;
     color: #141414;
 }
 
-.timeline-content p {
+.timeline-detalhes p {
     margin: 0;
-    font-size: 0.95em;
+    font-size: 1rem;
     color: #444;
     line-height: 1.5;
+    background: transparent;
 }
 
-/* Responsividade (Celular) */
-@media (max-width: 767px) {
-    #Timeline {
-        width: 100%;
-        padding: 2em 20px 3.5em 20px;
-        box-sizing: border-box;
-        overflow-x: hidden;
+/* Responsividade (telas bem estreitas) */
+@media (max-width: 600px) {
+    .timeline-container {
+        padding: 0 12px;
     }
 
-    .timeline-item {
-        padding: 6px 6px 6px 44px; /* Espaço menor entre um card e outro */
+    .timeline-item.esquerda {
+        padding: 10px 26px 10px 4px;
+    }
+
+    .timeline-item.direita {
+        padding: 10px 4px 10px 26px;
     }
 
     .timeline-content {
-        padding: 14px 16px; /* Card mais enxuto por dentro */
+        padding: 12px 14px;
+    }
+
+    .timeline-header {
+        white-space: normal;
     }
 
     .timeline-data {
-        font-size: 0.9em;
-    }
-
-    .timeline-content h3 {
-        font-size: 1.25em;
-        margin-bottom: 4px;
-    }
-
-    .timeline-content p {
-        font-size: 0.95em;
-        line-height: 1.4;
+        font-size: 0.95rem;
     }
 }
 

@@ -19,7 +19,6 @@ function renderizarCarrossel() {
         const img = document.createElement("img");
         img.src = `img/${numero}.png`;
         img.alt = `Imagem ${idx + 1}`;
-
         img.loading = idx === 0 ? "eager" : "lazy";
 
         slide.appendChild(img);
@@ -57,7 +56,6 @@ renderizarCarrossel();
 // CONTADOR DE TEMPO JUNTOS
 // ==========================================
 function calcularTempo() {
-    // Data inicial: 16 de Janeiro de 2023
     const dataInicial = new Date('2023-01-16T00:00:00');
     const agora = new Date();
 
@@ -79,13 +77,14 @@ function calcularTempo() {
     const horas = agora.getHours();
     const minutos = agora.getMinutes();
     const segundos = agora.getSeconds();
+    const formatar = (n) => String(n).padStart(2, '0');
 
     document.getElementById('anos').innerHTML = `${anos}<div class="titulo">Anos</div>`;
     document.getElementById('meses').innerHTML = `${meses}<div class="titulo">Meses</div>`;
     document.getElementById('dias').innerHTML = `${dias}<div class="titulo">Dias</div>`;
-    document.getElementById('horas').innerHTML = `${horas}<div class="titulo">Horas</div>`;
-    document.getElementById('minutos').innerHTML = `${minutos}<div class="titulo">Minutos</div>`;
-    document.getElementById('segundos').innerHTML = `${segundos}<div class="titulo">Segundos</div>`;
+    document.getElementById('horas').innerHTML = `${formatar(horas)}<div class="titulo">Horas</div>`;
+    document.getElementById('minutos').innerHTML = `${formatar(minutos)}<div class="titulo">Minutos</div>`;
+    document.getElementById('segundos').innerHTML = `${formatar(segundos)}<div class="titulo">Segundos</div>`;
 }
 
 calcularTempo();
@@ -122,7 +121,6 @@ function renderizarLugares() {
     });
 
     lista.appendChild(fragment);
-    // Carrega o primeiro lugar (Bourbon Shopping) ao abrir
     if (nossosLugares.length > 0) {
         iframe.src = nossosLugares[0].embedUrl;
     }
@@ -131,14 +129,14 @@ function renderizarLugares() {
 renderizarLugares();
 
 // ==========================================
-// 5. CÁPSULA DO TEMPO (COM "LER MAIS")
+// CÁPSULA DO TEMPO (COM "LER MAIS")
 // ==========================================
 function renderizarCapsula() {
     const abas = document.getElementById("capsula-abas");
     const card = document.getElementById("capsula-card");
     if (!abas || !card || typeof declaracoesAnuais === "undefined") return;
 
-    const LIMITE_CARACTERES = 320; // Altere aqui o máximo de caracteres visível
+    const LIMITE_CARACTERES = 320;
 
     const mostrarAno = (idx, expandido = false) => {
         const item = declaracoesAnuais[idx];
@@ -151,7 +149,6 @@ function renderizarCapsula() {
 
         let textoExibido = textoCompleto;
         if (precisaCortar && !expandido) {
-            // Corta sem partir a última palavra ao meio
             const corte = textoCompleto.slice(0, LIMITE_CARACTERES);
             textoExibido = corte.slice(0, corte.lastIndexOf(" ")) + "...";
         }
@@ -277,15 +274,6 @@ document.querySelectorAll("section").forEach(sec => {
     observer.observe(sec);
 });
 
-const formatar = (n) => String(n).padStart(2, '0');
-
-document.getElementById('anos').innerHTML = `${anos}<div class="titulo">Anos</div>`;
-document.getElementById('meses').innerHTML = `${meses}<div class="titulo">Meses</div>`;
-document.getElementById('dias').innerHTML = `${dias}<div class="titulo">Dias</div>`;
-document.getElementById('horas').innerHTML = `${formatar(horas)}<div class="titulo">Horas</div>`;
-document.getElementById('minutos').innerHTML = `${formatar(minutos)}<div class="titulo">Minutos</div>`;
-document.getElementById('segundos').innerHTML = `${formatar(segundos)}<div class="titulo">Segundos</div>`;
-
 // ==========================================
 // MENU HAMBÚRGUER
 // ==========================================
@@ -299,7 +287,6 @@ if (menuToggle && menuLista) {
         menuToggle.setAttribute("aria-expanded", aberto);
     });
 
-    // Fecha o menu ao clicar em qualquer link
     menuLista.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
             menuLista.classList.remove("aberto");
@@ -347,7 +334,6 @@ function inicializarMotivos() {
         }, 200);
     };
 
-    // Exibe o primeiro motivo ao carregar
     textoEl.textContent = `"${motivos[indiceAtual]}"`;
     contadorEl.textContent = `Motivo #${indiceAtual + 1} de ${motivos.length}`;
 
@@ -365,3 +351,52 @@ function inicializarMotivos() {
 }
 
 inicializarMotivos();
+
+// ==========================================
+// TIMELINE INTERATIVA (CLICAR PARA REVELAR)
+// ==========================================
+function renderizarTimeline() {
+    const container = document.getElementById("timeline-container");
+    if (!container || typeof marcosTimeline === "undefined") return;
+
+    container.innerHTML = "";
+
+    marcosTimeline.forEach((evento, idx) => {
+        const lado = idx % 2 === 0 ? "esquerda" : "direita";
+
+        const item = document.createElement("div");
+        item.className = `timeline-item ${lado}`;
+
+        item.innerHTML = `
+            <div class="timeline-content" role="button" tabindex="0" aria-expanded="false">
+                <div class="timeline-header">
+                    <span class="timeline-data">${evento.data}</span>
+                    <span class="timeline-seta">▼</span>
+                </div>
+                <div class="timeline-detalhes">
+                    <h3>${evento.titulo}</h3>
+                    <p>${evento.descricao}</p>
+                </div>
+            </div>
+        `;
+
+        const card = item.querySelector(".timeline-content");
+
+        const alternarCard = () => {
+            const estaAberto = card.classList.toggle("aberto");
+            card.setAttribute("aria-expanded", estaAberto);
+        };
+
+        card.addEventListener("click", alternarCard);
+        card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                alternarCard();
+            }
+        });
+
+        container.appendChild(item);
+    });
+}
+
+renderizarTimeline();
