@@ -48,7 +48,7 @@ a{
 }
 
 /* ==========================================
-   HEADER (FLUTUANTE / GLASSMORPHISM)
+   HEADER FLUTUANTE
 ========================================== */
 header {
     background: rgba(253, 253, 255, 0.82);
@@ -56,7 +56,6 @@ header {
     -webkit-backdrop-filter: blur(14px);
     border: 1.5px solid rgba(255, 200, 198, 0.7);
     box-shadow: 0 8px 32px rgba(194, 28, 21, 0.12);
-    
     position: fixed;
     top: 14px;
     left: 50%;
@@ -67,7 +66,6 @@ header {
     padding: 0 24px;
     border-radius: 50px;
     box-sizing: border-box;
-    
     z-index: 1000;
     display: flex;
     flex-wrap: nowrap;
@@ -102,6 +100,11 @@ header #font {
     top: 50%;
     transform: translate(-50%, -50%);
     pointer-events: auto;
+    transition: transform 0.25s ease; /* Deixa o efeito suave */
+}
+
+header #font:hover {
+    transform: translate(-50%, -50%) scale(1.04) rotate(-1deg);
 }
 
 /* ==========================================
@@ -357,7 +360,7 @@ header .menu li a:hover #home-icon {
 ========================================== */
 #Sobre {
     width: 100%;
-    padding: 4em 20px 6em 20px;
+    padding: 4em 20px 7em 20px;
     box-sizing: border-box;
     background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
@@ -442,7 +445,7 @@ header .menu li a:hover #home-icon {
 /* Responsividade (Celular) */
 @media (max-width: 600px) {
     #Sobre {
-        padding: 3em 16px;
+        padding: 3em 20px 4.5em 20px;
     }
 
     #Sobre h2 {
@@ -715,7 +718,7 @@ header .menu li a:hover #home-icon {
 /* Timeline */
 #Timeline {
     width: 100%;
-    padding: 4em 0;
+    padding: 4em 20px 5em 20px;
     background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
 }
@@ -773,19 +776,26 @@ header .menu li a:hover #home-icon {
     z-index: 1;
 }
 
-/* Posição alternada (esquerda e direita) */
+/* Posição alternada (esquerda e direita) com espaçamento simétrico */
 .timeline-item.esquerda {
     left: 0;
     text-align: right;
+    padding: 15px 40px 15px 15px; /* 40px de distância da linha central */
 }
 
 .timeline-item.direita {
     left: 50%;
     text-align: left;
+    padding: 15px 15px 15px 40px; /* 40px de distância da linha central */
+}
+
+/* Centraliza a bolinha perfeitamente na linha de 4px */
+.timeline-item.esquerda::after {
+    right: -12px;
 }
 
 .timeline-item.direita::after {
-    left: -11px;
+    left: -12px;
 }
 
 /* Card de conteúdo */
@@ -826,55 +836,32 @@ header .menu li a:hover #home-icon {
 /* Responsividade (Celular) */
 @media (max-width: 767px) {
     #Timeline {
-        padding: 3em 0;
-        overflow-x: hidden; /* Evita rolagem horizontal */
-    }
-
-    #Timeline h2 {
-        font-size: 1.6rem;
-        padding: 0 15px;
-        margin-bottom: 1.5em;
-    }
-
-    .timeline-container {
-        padding: 0 12px;
-    }
-
-    .timeline-container::after {
-        left: 22px;
+        width: 100%;
+        padding: 2em 20px 3.5em 20px;
+        box-sizing: border-box;
+        overflow-x: hidden;
     }
 
     .timeline-item {
-        width: 100%;
-        padding: 10px 8px 10px 48px;
-        box-sizing: border-box;
-    }
-
-    .timeline-item.esquerda,
-    .timeline-item.direita {
-        left: 0;
-        text-align: left;
-    }
-
-    .timeline-item.esquerda::after,
-    .timeline-item.direita::after {
-        left: 11px;
-        width: 14px;
-        height: 14px;
-        top: 22px;
+        padding: 6px 6px 6px 44px; /* Espaço menor entre um card e outro */
     }
 
     .timeline-content {
-        padding: 16px 18px;
+        padding: 14px 16px; /* Card mais enxuto por dentro */
+    }
+
+    .timeline-data {
+        font-size: 0.9em;
     }
 
     .timeline-content h3 {
-        font-size: 1.15rem;
+        font-size: 1.25em;
+        margin-bottom: 4px;
     }
 
     .timeline-content p {
-        font-size: 0.95rem;
-        line-height: 1.5;
+        font-size: 0.95em;
+        line-height: 1.4;
     }
 }
 
@@ -882,7 +869,7 @@ header .menu li a:hover #home-icon {
 .secao-subtitulo {
     text-align: center;
     color: #555;
-    margin: -1em 0 2em 0;
+    margin: -1em 0 1.5em 0;
     background: transparent;
 }
 
