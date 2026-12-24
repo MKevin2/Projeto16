@@ -44,7 +44,7 @@ a{
     height: 4px;
     background: linear-gradient(90deg, #ffadad, #c21c15);
     z-index: 1100; /* Acima do header */
-    transition: width 0.08s linear;
+    transition: width 0.05s linear;
 }
 
 /* ==========================================
@@ -73,7 +73,7 @@ header {
     flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    transition: all 0.3s ease;
+    transition: all 0.5s ease;
 }
 
 header .logo {
@@ -86,7 +86,7 @@ header .logo {
 header #title {
     width: 2.8em;
     display: block;
-    transition: transform 0.25s ease;
+    transition: transform 0.5s ease;
 }
 
 header #title:hover {
@@ -123,7 +123,7 @@ header #font {
     position: relative;
     z-index: 1002;
     flex-shrink: 0;
-    transition: background-color 0.25s ease, transform 0.25s ease;
+    transition: background-color 0.5s ease, transform 0.5s ease;
 }
 
 .menu-toggle:hover {
@@ -137,7 +137,7 @@ header #font {
     height: 2.5px;
     background-color: #c21c15;
     border-radius: 3px;
-    transition: transform 0.3s ease, opacity 0.2s ease;
+    transition: transform 0.5s ease, opacity 0.5s ease;
 }
 
 .menu-toggle.ativo span:nth-child(1) {
@@ -212,7 +212,7 @@ header .menu li a {
     color: #c21c15;
     background-color: transparent;
     border: 1.5px solid transparent;
-    transition: all 0.2s ease;
+    transition: all 0.5s ease;
     box-sizing: border-box;
 }
 
@@ -225,7 +225,7 @@ header .menu li a:hover {
 header .menu li a #home-icon {
     width: 20px;
     height: 20px;
-    transition: filter 0.2s ease;
+    transition: filter 0.5s ease;
 }
 
 header .menu li a:hover #home-icon {
@@ -352,159 +352,116 @@ header .menu li a:hover #home-icon {
     }
 }
 
-/*Sobre*/
-#Sobre{
+/* ==========================================
+   Motivos pelos quais eu te amo (#Sobre)
+========================================== */
+#Sobre {
     width: 100%;
-    height: 44em;
-    padding-top: 3em;
+    padding: 4em 20px 6em 20px;
+    box-sizing: border-box;
+    background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
-}
-
-/*Contâiner com a imagem e os textos*/
-#Sobre .asides{
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-evenly; /*Dispõe os elementos de forma espaçada igualmente e sem tocar nas bordas*/
-    padding-left: 8%;
-    padding-right: 8%;
 }
 
-/*Título*/
-#Sobre .asides .content h2{
-    color: #141414;
+#Sobre h2 {
     font-size: 2em;
-    font-weight: bold;
-    width: 90%;
-    margin: 0 auto; 
-    margin-bottom: 1em;
-}
-
-#Sobre .asides .content h2 span{
-    color: #c21c15; /*Cor da fonte*/
-}
-
-/*Texto*/
-#Sobre .asides .content p{
-    background-color: #ffffff00;
+    text-align: center;
+    margin: 0 0 1em 0;
     color: #141414;
-    text-align: justify;
-    width: 80%;
-    margin: 0 auto;
 }
 
-/*Linha vertical dividindo o texto da imagem*/
-#Sobre .asides hr{
-    width: 10%;
-    height: .05em;
-    transform: rotate(90deg); /*Rotacionando a linha originalmente horizontal para vertical*/
+#Sobre h2 span {
+    color: #c21c15;
+}
+
+.motivos-card {
+    max-width: 650px;
+    width: 100%;
+    background: #fff;
+    padding: 36px 32px;
+    border-radius: 14px;
+    border-top: 4px solid #c21c15;
+    box-shadow: 0px 8px 25px rgba(255, 173, 173, 0.5);
+    text-align: center;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items:center;
+    gap: 18px;
+}
+
+.motivos-contador {
+    color: #c21c15;
+    font-weight: bold;
+    font-size: 1.2rem; 
+}
+
+.motivos-texto {
+    background: transparent;
+    color: #141414;
+    font-size: 1.45rem; 
+    font-weight: 600;
+    line-height: 1.45;
+    margin: 0;
+    min-height: 3em;
+    display: flex;
+    align-items: center;
+    justify-content:center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    max-width: 75%;
+}
+
+/* Efeito suave na troca de frase */
+.motivos-texto.trocando {
+    opacity: 0;
+    transform: translateY(6px);
+}
+
+.motivos-btn {
+    margin-top: 6px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: 2px solid #c21c15;
     background-color: #c21c15;
+    color: #FDFDFF;
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.5s ease;
 }
 
-/*Imagem à direita do texto*/
-#Sobre .asides .image img{
-    height: 27em;
-    transition: 400ms ease-in-out;
-    animation: pulsar 1.5s infinite ease-in-out;
+.motivos-btn:hover {
+    background-color: transparent;
+    color: #c21c15;
 }
 
-#Sobre .asides .image img:hover{
-    transform: translateY(-1%) scale(1.1);
-    transition: 400ms
-}
-
-#Sobre .asides .image img:not(:hover){
-    transition: 400ms;
-}
-
-@keyframes pulsar {
-    0% {
-        transform: scale(1); /* Tamanho original */
-    }
-    50% {
-        transform: scale(1.1); /* Tamanho aumentado para a pulsação */
-    }
-    100% {
-        transform: scale(1); /* Retorna ao tamanho original */
-    }
-}
-
-@media (max-width: 767px) {
-    #Sobre{
-        padding-bottom: 1em;
-        height: auto;
+/* Responsividade (Celular) */
+@media (max-width: 600px) {
+    #Sobre {
+        padding: 3em 16px;
     }
 
-    #Sobre .asides .content h2 {
-        width: 95%;
-        text-align: center;
+    #Sobre h2 {
+        font-size: 1.65rem;
     }
 
-    #Sobre .asides .content p {
-        width: 90%;
+    .motivos-card {
+        padding: 28px 20px;
+    }
+
+    .motivos-texto {
         font-size: 1.2rem;
     }
 
-    #Sobre .asides .image img {
-        height: 20em;
-    }
-
-    #Sobre .asides hr{
-        transform: rotate(0); /*Retornando ao original de uma hr, que é uma linha horizontal*/
-        margin-top: 2.5em;
-        width: 15%;
-        background-color: #c21c15;
+    .motivos-btn {
+        padding: 12px 22px;
+        font-size: 1rem;
     }
 }
-
-@media (min-width: 768px) and (max-width: 1223px){
-    #Sobre{
-        padding-bottom: 1em;
-    }
-
-    #Sobre .asides .content h2 {
-        width: 90%;
-    }
-
-    #Sobre .asides .content p {
-        width: 90%;
-        font-size: 1.2rem;
-    }
-
-    #Sobre .asides .image img {
-        width: 30em;
-        max-width: 35em;
-    }
-
-    #Sobre .asides hr{
-        transform: rotate(0);
-        margin-top: 2.5em;
-        width: 20%;
-        background-color: #c21c15;
-    }
-}
-
-@media (min-width: 1224px){
-    #Sobre{
-        padding-bottom: 1em;
-        height: auto;
-    }
-
-    #Sobre .asides {
-        flex-direction: row; /*Dispõe os elementos em linhas*/
-    }
-
-    #Sobre .asides .content h2 {
-        font-size: 27px;
-        width: 20em;
-    }
-
-    #Sobre .asides .content p {
-        font-size: 20px;
-        width: 26.75em;
-    }
-}
-
 
 /*Musica*/
 #Musica {
@@ -526,11 +483,11 @@ header .menu li a:hover #home-icon {
 
 #Musica video:hover{
     transform: translateY(-1%);
-    transition: 400ms;
+    transition: 500ms;
 }
 
 #Musica video:not(:hover){
-    transition: 400ms;
+    transition: 500ms;
 }
 
 /*Título*/
@@ -646,7 +603,7 @@ header .menu li a:hover #home-icon {
     color: #FDFDFF;
     text-align: left;
     cursor: pointer;
-    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.5s ease, background-color 0.5s ease, border-color 0.5s ease;
     font-family: inherit;
     font-size: 16px; 
 }
@@ -702,7 +659,7 @@ header .menu li a:hover #home-icon {
     border-radius: 2em;
     box-shadow: 0px 9px 20px #ffadad;
     margin-bottom: 2em;
-    transition: transform 400ms;
+    transition: transform 500ms;
 }
 
 #Inicio iframe:hover {
@@ -838,7 +795,7 @@ header .menu li a:hover #home-icon {
     border-radius: 12px;
     box-shadow: 0px 6px 20px rgba(255, 173, 173, 0.45);
     border-top: 4px solid #c21c15;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
 }
 
 .timeline-content:hover {
@@ -965,9 +922,9 @@ header .menu li a:hover #home-icon {
     background: transparent;
     color: #c21c15;
     font-size: 1.05rem;
-    font-weight: bold;
+    font-weight: 700;
     cursor: pointer;
-    transition: 0.25s ease;
+    transition: 0.5s ease;
 }
 
 .capsula-aba.ativo, .capsula-aba:hover {
@@ -990,7 +947,7 @@ header .menu li a:hover #home-icon {
 .capsula-data {
     color: #c21c15;
     font-weight: bold;
-    font-size: 0.9em;
+    font-size: 1em;
 }
 
 .capsula-card h3 {
@@ -1016,16 +973,16 @@ header .menu li a:hover #home-icon {
     background-color: transparent;
     color: #c21c15;
     font-weight: bold;
-    font-size: 0.9rem;
+    font-size: 1.05rem;
+    font-weight: 700;
     cursor: pointer;
-    transition: all 0.25s ease;
+    transition: all 0.5s ease;
     display: inline-block;
 }
 
 .capsula-ler-mais:hover {
     background-color: #c21c15;
     color: #fff;
-    transform: translateY(-2px);
 }
 
 /* LISTA DE SONHOS */
@@ -1055,7 +1012,7 @@ header .menu li a:hover #home-icon {
 .sonhos-barra {
     height: 100%;
     background: #ffc8c6;
-    transition: width 0.6s ease;
+    transition: width 0.5s ease;
 }
 
 .sonhos-resumo {
@@ -1158,7 +1115,7 @@ header .menu li a:hover #home-icon {
 .reveal {
     opacity: 0;
     transform: translateY(28px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition: opacity 1s ease, transform 1s ease;
 }
 
 .reveal.visivel {
@@ -1237,8 +1194,7 @@ header .menu li a:hover #home-icon {
     font-weight: 800;
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
-
-    transition: transform 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.5s ease, background-color 0.5s ease, border-color 0.5s ease;
 }
 
 #Tempo .tempo > div:hover {
@@ -1311,7 +1267,7 @@ footer .info {
     justify-content: center;
     align-items: center;
     text-align: center;
-    gap: 14px; /* Espaçamento uniforme entre todos os itens */
+    gap: 14px;
 }
 
 footer .brand {
@@ -1324,7 +1280,7 @@ footer #logomarca {
     width: 100%;
     max-width: 7.5em;
     display: block;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
 }
 
 footer #logomarca:hover {
@@ -1352,7 +1308,7 @@ footer .footer-links a {
     font-size: 1rem;
     font-weight: 600;
     color: #555;
-    transition: color 0.2s ease;
+    transition: color 0.5s ease;
 }
 
 footer .footer-links a:hover {

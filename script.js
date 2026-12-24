@@ -322,3 +322,46 @@ if (barraProgresso) {
         barraProgresso.style.width = `${porcentagem}%`;
     });
 }
+
+// ==========================================
+// SORTEADOR DE MOTIVOS
+// ==========================================
+function inicializarMotivos() {
+    const textoEl = document.getElementById("motivo-texto");
+    const contadorEl = document.getElementById("motivo-contador");
+    const btnSortear = document.getElementById("btn-sortear-motivo");
+
+    if (!textoEl || !contadorEl || !btnSortear || typeof motivos === "undefined" || motivos.length === 0) {
+        return;
+    }
+
+    let indiceAtual = 0;
+
+    const exibirMotivo = (idx) => {
+        textoEl.classList.add("trocando");
+
+        setTimeout(() => {
+            textoEl.textContent = `"${motivos[idx]}"`;
+            contadorEl.textContent = `Motivo #${idx + 1} de ${motivos.length}`;
+            textoEl.classList.remove("trocando");
+        }, 200);
+    };
+
+    // Exibe o primeiro motivo ao carregar
+    textoEl.textContent = `"${motivos[indiceAtual]}"`;
+    contadorEl.textContent = `Motivo #${indiceAtual + 1} de ${motivos.length}`;
+
+    btnSortear.addEventListener("click", () => {
+        if (motivos.length === 1) return;
+
+        let novoIndice;
+        do {
+            novoIndice = Math.floor(Math.random() * motivos.length);
+        } while (novoIndice === indiceAtual);
+
+        indiceAtual = novoIndice;
+        exibirMotivo(indiceAtual);
+    });
+}
+
+inicializarMotivos();
