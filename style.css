@@ -367,7 +367,7 @@ header .menu li a:hover #home-icon {
 }
 
 #Sobre h2 {
-    font-size: 2em;
+    font-size: 2.1em;
     text-align: center;
     margin: 0 0 1em 0;
     color: #141414;
@@ -897,8 +897,9 @@ header .menu li a:hover #home-icon {
 }
 
 #Capsula h2, #Sonhos h2, #Quiz h2 {
-    font-size: 2.5em;
+    font-size: 2.1em;
     text-align: center;
+    font-weight: 600;
     margin-bottom: .8em;
     color: #141414;
 }
