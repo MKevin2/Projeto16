@@ -1346,7 +1346,7 @@ header .menu li a:hover #home-icon {
     font-size: 2em;
     color: #FDFDFF;
     text-align: center;
-    margin: 0 0 1.4em 0;
+    margin: 0 0 1em 0;
 }
 
 #Perfis h2 span {
@@ -1446,6 +1446,7 @@ header .menu li a:hover #home-icon {
     font-size: 1rem;
     line-height: 1.5;
     color: #FDFDFF;
+    text-align: justify;
     background: transparent !important;
     padding: 0;
 }
@@ -1454,7 +1455,8 @@ header .menu li a:hover #home-icon {
 .perfil-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 5px;
+    transition: all 0.5s ease;
 }
 
 .perfil-tags span {
@@ -1467,9 +1469,9 @@ header .menu li a:hover #home-icon {
 }
 
 /* Responsividade (Celular) */
-@media (max-width: 600px) {
+@media (max-width: 767px) {
     #Perfil {
-        padding: 3em 20px 4.5em 20px;
+        padding: 1em 20px 4.5em 20px;
     }
     .perfil-card {
         padding: 20px 18px;
