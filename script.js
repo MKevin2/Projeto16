@@ -1,6 +1,4 @@
-// ==========================================
 // CARROSSEL DINÂMICO
-// ==========================================
 const totalFotos = 24;
 const ordemFotos = [1, ...Array.from({ length: totalFotos - 1 }, (_, i) => totalFotos - i)];
 
@@ -52,9 +50,7 @@ function reiniciarTransicaoAutomatica() {
 
 renderizarCarrossel();
 
-// ==========================================
 // CONTADOR DE TEMPO JUNTOS
-// ==========================================
 function calcularTempo() {
     const dataInicial = new Date('2023-01-16T00:00:00');
     const agora = new Date();
@@ -90,9 +86,7 @@ function calcularTempo() {
 calcularTempo();
 setInterval(calcularTempo, 1000);
 
-// ==========================================
-// NOSSOS LUGARES (MAPA INTERATIVO)
-// ==========================================
+// NOSSOS LUGARES
 function renderizarLugares() {
     const lista = document.getElementById("lugares-lista");
     const iframe = document.getElementById("mapa-lugar");
@@ -128,9 +122,7 @@ function renderizarLugares() {
 
 renderizarLugares();
 
-// ==========================================
-// CÁPSULA DO TEMPO (COM "LER MAIS")
-// ==========================================
+// CÁPSULA DO TEMPO
 function renderizarCapsula() {
     const abas = document.getElementById("capsula-abas");
     const card = document.getElementById("capsula-card");
@@ -187,34 +179,52 @@ function renderizarCapsula() {
 
 renderizarCapsula();
 
-// ==========================================
 // LISTA DE SONHOS
-// ==========================================
 function renderizarSonhos() {
     const lista = document.getElementById("sonhos-lista");
-    const barra = document.getElementById("sonhos-barra");
-    const resumo = document.getElementById("sonhos-resumo");
-    if (!lista || !barra || !resumo || typeof listaSonhos === "undefined") return;
+    if (!lista || typeof listaSonhos === "undefined") return;
 
-    const feitos = listaSonhos.filter(s => s.feito).length;
-    const porcentagem = Math.round((feitos / listaSonhos.length) * 100);
+    const CHAVE_STORAGE = "estadoSonhosMS";
+    const estadosSalvos = JSON.parse(localStorage.getItem(CHAVE_STORAGE)) || {};
 
-    barra.style.width = `${porcentagem}%`;
-    resumo.textContent = `${feitos} de ${listaSonhos.length} sonhos realizados (${porcentagem}%)`;
+    const sonhosComEstado = listaSonhos.map((sonho, idx) => ({
+        ...sonho,
+        feito: estadosSalvos[idx] !== undefined ? estadosSalvos[idx] : sonho.feito
+    }));
 
-    lista.innerHTML = listaSonhos.map(sonho => `
-        <li class="sonho-item ${sonho.feito ? "feito" : ""}">
-            <span class="sonho-check">${sonho.feito ? "✓" : "○"}</span>
-            <span>${sonho.texto}</span>
-        </li>
-    `).join("");
+    const atualizarInterface = () => {
+        lista.innerHTML = sonhosComEstado.map((sonho, idx) => `
+            <li class="sonho-item ${sonho.feito ? "feito" : ""}" data-idx="${idx}" role="checkbox" aria-checked="${sonho.feito}" tabindex="0">
+                <span class="sonho-check">${sonho.feito ? "✓" : "○"}</span>
+                <span>${sonho.texto}</span>
+            </li>
+        `).join("");
+
+        lista.querySelectorAll(".sonho-item").forEach(item => {
+            const alternar = () => {
+                const idx = Number(item.dataset.idx);
+                sonhosComEstado[idx].feito = !sonhosComEstado[idx].feito;
+                estadosSalvos[idx] = sonhosComEstado[idx].feito;
+                localStorage.setItem(CHAVE_STORAGE, JSON.stringify(estadosSalvos));
+                atualizarInterface();
+            };
+
+            item.addEventListener("click", alternar);
+            item.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    alternar();
+                }
+            });
+        });
+    };
+
+    atualizarInterface();
 }
 
 renderizarSonhos();
 
-// ==========================================
 // QUIZ DO CASAL
-// ==========================================
 let quizIndice = 0;
 let quizPontos = 0;
 
@@ -257,9 +267,7 @@ function reiniciarQuiz() {
 
 renderizarQuiz();
 
-// ==========================================
-// ANIMAÇÕES SUAVES AO ROLAR (SCROLL REVEAL)
-// ==========================================
+// ANIMAÇÕES SUAVES AO ROLAR
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -274,9 +282,7 @@ document.querySelectorAll("section").forEach(sec => {
     observer.observe(sec);
 });
 
-// ==========================================
 // MENU HAMBÚRGUER
-// ==========================================
 const menuToggle = document.getElementById("menu-toggle");
 const menuLista = document.getElementById("menu-lista");
 
@@ -296,9 +302,7 @@ if (menuToggle && menuLista) {
     });
 }
 
-// ==========================================
-// BARRA DE PROGRESSO DE LEITURA
-// ==========================================
+// BARRA DE PROGRESSO DE LEITURA DA PÁGINA
 const barraProgresso = document.getElementById("barra-progresso");
 
 if (barraProgresso) {
@@ -310,9 +314,7 @@ if (barraProgresso) {
     });
 }
 
-// ==========================================
 // SORTEADOR DE MOTIVOS
-// ==========================================
 function inicializarMotivos() {
     const textoEl = document.getElementById("motivo-texto");
     const contadorEl = document.getElementById("motivo-contador");
@@ -352,9 +354,7 @@ function inicializarMotivos() {
 
 inicializarMotivos();
 
-// ==========================================
-// TIMELINE INTERATIVA (CLICAR PARA REVELAR)
-// ==========================================
+// TIMELINE INTERATIVA
 function renderizarTimeline() {
     const container = document.getElementById("timeline-container");
     if (!container || typeof marcosTimeline === "undefined") return;

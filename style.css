@@ -719,7 +719,7 @@ header .menu li a:hover #home-icon {
    Timeline
 ========================================== */
 #Timeline {
-    width: 100%;
+    _width: 100%;
     padding: 2em 20px 4.5em 20px;
     background-color: #FDFDFF;
     box-shadow: 0px -5px 30px #ffadad;
@@ -741,7 +741,7 @@ header .menu li a:hover #home-icon {
     position: relative;
     max-width: 1100px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 200px;
     box-sizing: border-box;
 }
 
@@ -810,7 +810,7 @@ header .menu li a:hover #home-icon {
     box-shadow: 0px 6px 20px rgba(255, 173, 173, 0.45);
     border-top: 4px solid #c21c15;
     cursor: pointer;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
 .timeline-content:hover {
@@ -832,16 +832,16 @@ header .menu li a:hover #home-icon {
 
 .timeline-data {
     display: inline-block;
-    font-size: 1.15rem;
+    font-size: 1.25rem;
     font-weight: 700;
     color: #c21c15;
     margin: 0;
 }
 
 .timeline-seta {
-    font-size: 0.8rem;
+    font-size: 1rem;
     color: #c21c15;
-    transition: transform 0.3s ease;
+    transition: transform 0.5s ease;
 }
 
 .timeline-content.aberto .timeline-seta {
@@ -853,12 +853,12 @@ header .menu li a:hover #home-icon {
     max-height: 0;
     overflow: hidden;
     opacity: 0;
-    transition: max-height 0.35s ease, opacity 0.3s ease, margin-top 0.3s ease;
+    transition: max-height 0.5s ease, opacity 0.5s ease, margin-top 0.5s ease;
 }
 
 /* Conteúdo revelado ao clicar */
 .timeline-content.aberto .timeline-detalhes {
-    max-height: 350px;
+    max-height: 400px;
     opacity: 1;
     margin-top: 12px;
 }
@@ -1013,70 +1013,128 @@ header .menu li a:hover #home-icon {
 }
 
 /* LISTA DE SONHOS */
+/* ==========================================
+   Lista de Sonhos (Caderno sobre Fundo Vermelho)
+========================================== */
 #Sonhos {
-    padding: 8em 20px;
-    background: linear-gradient(130deg, #c21c15 14%, rgb(88, 7, 7) 100%);
+    width: 100%;
+    padding: 4em 20px 5em 20px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #c21c15 0%, #8f110c 100%);
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0px -5px 30px #ffadad;
 }
 
-#Sonhos h2 { color: #fff; }
-#Sonhos h2 span { color: #ffc8c6; }
-#Sonhos .secao-subtitulo { color: #ffc8c6; }
+#Sonhos h2 {
+    font-size: 2em;
+    color: #FDFDFF;
+    text-align: center;
+    margin: 0 0 0.8em 0;
+}
 
-.sonhos-progresso {
-    width: 90%;
+#Sonhos h2 span {
+    color: #ffc8c6;
+}
+
+/* Folha de caderno pautada (translúcida sobre o vermelho) */
+#sonhos-lista {
+    list-style: none;
+    padding: 12px 24px 12px 48px;
+    margin: 0;
+    width: 100%;
     max-width: 650px;
-    height: 12px;
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 10px;
-    overflow: hidden;
-    margin-bottom: 10px;
+    box-sizing: border-box;
+    position: relative;
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
 }
 
-.sonhos-barra {
-    height: 100%;
-    background: #ffc8c6;
-    transition: width 0.5s ease;
+/* Linha vertical da margem do caderno */
+#sonhos-lista::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 32px;
+    width: 2px;
+    background-color: rgba(255, 200, 198, 0.55);
 }
 
-.sonhos-resumo {
-    color: #fff;
-    background: transparent;
-    margin-bottom: 1.5em;
-    font-weight: bold;
+/* Remove qualquer fundo branco herdado nos itens e textos */
+.sonho-item,
+.sonho-item span {
+    background: transparent !important;
 }
 
-.sonhos-lista {
-    width: 90%;
-    max-width: 650px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
+/* Cada sonho = 1 linha pautada */
 .sonho-item {
     display: flex;
     align-items: center;
-    gap: 12px;
-    background: rgba(255, 255, 255, 0.14);
-    color: #fff;
-    padding: 14px 18px;
-    border-radius: 10px;
-    font-weight: 500;
+    gap: 14px;
+    padding: 14px 8px;
+    font-size: 1.05rem;
+    color: #FDFDFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    line-height: 1.45;
+    transition: transform 0.5s ease, background-color 0.5s ease;
+    cursor: pointer;
+    user-select: none;
 }
 
-.sonho-item.feito {
-    background: #FDFDFF;
-    color: #141414;
+.sonho-item:last-child {
+    border-bottom: none;
 }
 
+.sonho-item:hover {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    transform: translateX(4px);
+}
+
+/* Ícone de check / bolinha */
 .sonho-check {
+    font-size: 1.15rem;
     font-weight: bold;
-    font-size: 1.2em;
-    color: #c21c15;
+    color: #ffc8c6;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Sonhos já realizados */
+.sonho-item.feito {
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.sonho-item.feito .sonho-check {
+    color: #FDFDFF;
+}
+
+.sonho-item.feito span:last-child {
+    text-decoration: line-through;
+    text-decoration-color: rgba(255, 200, 198, 0.9);
+}
+
+/* Responsividade (Celular) */
+@media (max-width: 600px) {
+    #Sonhos {
+        padding: 3em 20px 4.5em 20px;
+    }
+
+    #sonhos-lista {
+        padding: 10px 16px 10px 36px;
+    }
+
+    #sonhos-lista::before {
+        left: 22px;
+    }
+
+    .sonho-item {
+        font-size: 1.15rem;
+        padding: 12px 4px;
+        gap: 10px;
+    }
 }
 
 /* QUIZ */

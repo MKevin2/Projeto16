@@ -1,3 +1,4 @@
+// LUGARES QUE VISITAMOS JUNTOS
 const nossosLugares = [
     {
         id: "hopi-hari",

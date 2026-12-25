@@ -1,6 +1,4 @@
-// ==========================================
-// CÁPSULA DO TEMPO (1 declaração por ano)
-// ==========================================
+// CÁPSULA DO TEMPO 
 const declaracoesAnuais = [
     {
         ano: "2022",
@@ -34,9 +32,7 @@ const declaracoesAnuais = [
     }
 ];
 
-// ==========================================
 // LISTA DE SONHOS (BUCKET LIST)
-// ==========================================
 const listaSonhos = [
     { texto: "Começar a namorar no Bourbon Shopping", feito: true },
     { texto: "Ir ao Hopi Hari juntos", feito: true },
@@ -47,9 +43,7 @@ const listaSonhos = [
     { texto: "Fazer a nossa viagem dos sonhos juntos", feito: false }
 ];
 
-// ==========================================
 // QUIZ DO CASAL
-// ==========================================
 const perguntasQuiz = [
     {
         pergunta: "Onde nós começamos a namorar?",
@@ -63,7 +57,7 @@ const perguntasQuiz = [
     },
     {
         pergunta: "Em que dia te entreguei a aliança?",
-        opcoes: ["31 de Dezembro de 2022", "16 de Janeiro de 2023", "28 de Janeiro de 2023", "02 de Fevereiro de 2023"],
+        opcoes: ["16 de Janeiro de 2023", "02 de Fevereiro de 2023", "28 de Janeiro de 2023", "01 de Fevereiro de 2023"],
         correta: 3
     },
     {
@@ -73,9 +67,7 @@ const perguntasQuiz = [
     }
 ];
 
-// ==========================================
-// MOTIVOS PELOS QUAIS EU TE AMO
-// ==========================================
+// MOTIVOS 
 const motivos = [
     "Seu jeito decidido de enfrentar os desafios da vida.",
     "O jeito que o seu sorriso ilumina qualquer dia, mesmo os mais difíceis.",
