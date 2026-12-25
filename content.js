@@ -34,13 +34,11 @@ const declaracoesAnuais = [
 
 // LISTA DE SONHOS (BUCKET LIST)
 const listaSonhos = [
-    { texto: "Começar a namorar no Bourbon Shopping", feito: true },
-    { texto: "Ir ao Hopi Hari juntos", feito: true },
-    { texto: "Assistir a um concerto Candlelight", feito: true },
-    { texto: "Fazer nossa primeira visita para comprar uma casa", feito: true },
-    { texto: "Comprar a nossa casa própria", feito: false },
-    { texto: "Casar no Projeto Casamento!", feito: false },
-    { texto: "Fazer a nossa viagem dos sonhos juntos", feito: false }
+    { texto: "Conquistar Nossa Casa Própria", feito: false },
+    { texto: "Realizar o Nosso Casamento", feito: false },
+    { texto: "Fazer uma Viagem ao Chile Juntos", feito: false },
+    { texto: "Comprar Nosso Carro", feito: false },
+    { texto: "Construir a Nossa Família", feito: false },
 ];
 
 // QUIZ DO CASAL
@@ -56,7 +54,7 @@ const perguntasQuiz = [
         correta: 0
     },
     {
-        pergunta: "Em que dia te entreguei a aliança?",
+        pergunta: "Que dia especial marcou a chegada das nossas alianças?",
         opcoes: ["16 de Janeiro de 2023", "02 de Fevereiro de 2023", "28 de Janeiro de 2023", "01 de Fevereiro de 2023"],
         correta: 3
     },
