@@ -61,7 +61,7 @@ header {
     left: 50%;
     transform: translateX(-50%);
     width: 92%;
-    max-width: 1100px;
+    max-width: 1200px;
     height: 4.5em;
     padding: 0 24px;
     border-radius: 50px;
@@ -265,93 +265,379 @@ header .menu li a:hover #home-icon {
     }
 }
 
-/*Home*/
-#Home{
+/* ==========================================
+   Seção Home (Carta 3D Interativa)
+========================================== */
+#Home {
     width: 100%;
-    height: 100vh; /*Unidade relativa ao height, altura*/
+    min-height: 85vh;
+    padding: 130px 24px 4.5em 24px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #c21c15 0%, #8f110c 100%);
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 24px;
 }
 
-/*Container com o vídeo dentro*/
-#Home .carrossel{
-    margin-top: 6em;
+.home-titulo {
+    margin: 0em 0em .4em 0;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #FDFDFF;
+    text-align: center;
+    font-weight: 700;
+}
+
+.home-titulo span {
+    color: #ffc8c6;
+}
+
+/* Cena 3D mais larga em tela cheia */
+.carta-cena {
+    width: 100%;
+    max-width: 1200px; 
+    height: 655px;
+    perspective: 1400px;
+}
+
+.carta-card {
+    width: 100%;
+    height: 100%;
     position: relative;
-    width: 80%;
-    max-width: 800px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+    cursor: pointer;
+    border-radius: 20px;
+}
+
+.carta-card.virada {
+    transform: rotateY(180deg);
+}
+
+.carta-face {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0px -5px 30px #ffadad;
-}
-
-#Home .carrossel-container{
-    display: flex;
-    transition: transform 2s ease;
-}
-
-#Home .carrossel-slide{
-    min-width: 100%;
+    box-shadow: 0px 16px 40px rgba(0, 0, 0, 0.28);
+    border: 2px solid rgba(255, 255, 255, 0.25);
     box-sizing: border-box;
 }
 
-#Home .carrossel-slide img{
+/* FRENTE */
+.carta-frente {
+    background-color: #8f110c;
+}
+
+.carta-img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     display: block;
 }
 
-/* Estilo das setas */
-#Home button{
+.carta-verso {
+    background-color: #FDFDFF;
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: row;
+}
+
+.carta-img-verso {
+    width: 50%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.carta-conteudo-verso {
+    width: 50%;
+    height: 100%;
+    padding: 36px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    box-sizing: border-box;
+    background-color: #FDFDFF;
+}
+
+.carta-conteudo-verso h3 {
+    margin: 0 0 14px 0;
+    font-size: 1.7rem;
+    color: #c21c15;
+}
+
+.carta-conteudo-verso p {
+    margin: 0;
+    font-size: 1.08rem;
+    line-height: 1.65;
+    color: #333333;
+    text-align: justify;
+    background: transparent !important;
+    padding: 0;
+}
+
+.carta-voltar {
+    margin-top: 35px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #c21c15;
+    opacity: 0.85;
+}
+
+/* Animação suave de flutuação + brilho na borda da carta */
+.carta-card:not(.virada) .carta-frente {
+    animation: destaqueCarta 3.2s ease-in-out infinite;
+}
+
+/* Reflexo de luz diagonal passando pela imagem */
+.carta-frente::after {
+    content: "";
     position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: #ffadad;
-    border: none;
-    padding: 20px;
+    inset: 0;
+    background: linear-gradient(
+        115deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.22) 50%,
+        transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: brilhoCarta 4.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* Ao passar o mouse, dá um leve zoom/inclinação de convite */
+.carta-card:not(.virada):hover {
+    transform: scale(1.025) rotateY(6deg);
+}
+
+/* Pulso de brilho nas bordas */
+@keyframes destaqueCarta {
+    0%, 100% {
+        box-shadow: 0px 14px 35px rgba(0, 0, 0, 0.28),
+                    0px 0px 0px 0px rgba(255, 200, 198, 0.45);
+        border-color: rgba(255, 255, 255, 0.25);
+    }
+    50% {
+        box-shadow: 0px 18px 42px rgba(0, 0, 0, 0.32),
+                    0px 0px 22px 4px rgba(255, 200, 198, 0.45);
+        border-color: rgba(255, 220, 218, 0.75);
+    }
+}
+
+/* Passagem do reflexo de luz */
+@keyframes brilhoCarta {
+    0%, 55% {
+        transform: translateX(-120%);
+    }
+    85%, 100% {
+        transform: translateX(120%);
+    }
+}
+
+/* Celular: volta para o formato vertical */
+@media (max-width: 768px) {
+    #Home {
+        min-height: auto;
+        padding: 6em 20px 5em 20px;
+        gap: 18px;
+    }
+
+    .carta-cena {
+        max-width: 450px;
+        height: 490px;
+    }
+
+    .carta-verso {
+        flex-direction: column;
+    }
+
+    .carta-img-verso {
+        width: 100%;
+        height: 52%;
+    }
+
+    .carta-conteudo-verso {
+        width: 100%;
+        height: 48%;
+        padding: 18px 20px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .carta-conteudo-verso h3 {
+        font-size: 1.25rem;
+        margin-bottom: 8px;
+    }
+
+    .carta-conteudo-verso p {
+        font-size: 0.94rem;
+        line-height: 1.5;
+    }
+
+    .carta-voltar {
+        margin-top: 18px;
+    }
+
+    .home-titulo {
+        margin: 0.2em 0em .4em 0;
+        font-size: clamp(2rem, 4vw, 3rem);
+        color: #FDFDFF;
+        text-align: center;
+        font-weight: 700;
+    }
+}
+
+/* ==========================================
+   Galeria Polaroid por Ano
+========================================== */
+#Galeria {
+    width: 100%;
+    padding: 7em 20px 5em 20px;
+    background-color: #FDFDFF;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#Galeria h2 {
+    font-size: 2em;
+    color: #141414;
+    text-align: center;
+    margin: 0 0 1em 0;
+}
+
+#Galeria h2 span {
+    color: #c21c15;
+}
+
+/* Abas dos anos */
+.galeria-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 2.2em;
+}
+
+.galeria-tab {
+    padding: 9px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #c21c15;
+    background-color: #ffffff;
+    border: 2px solid #ffc8c6;
+    border-radius: 30px;
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-#Home .prev{
-    left: 0px;
+.galeria-tab:hover {
+    background-color: #fff2f2;
+    transform: translateY(-2px);
 }
 
-#Home .next{
-    right: 0px;
+.galeria-tab.ativa {
+    background-color: #c21c15;
+    color: #FDFDFF;
+    border-color: #c21c15;
+    box-shadow: 0px 6px 16px rgba(194, 28, 21, 0.25);
 }
 
-/* Efeitos de hover nas setas */
-#Home button:hover{
-    background-color: rgba(0, 0, 0, 0.8);
+/* Grade de Polaroids */
+.galeria-grid {
+    width: 100%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+    justify-items: center;
 }
 
-@media (max-width: 509px){
-    #Home{
-        height: 44vh;
+.polaroid {
+    width: 100%;
+    max-width: 280px;
+    background-color: #ffffff;
+    padding: 12px 12px 0 12px; /* Zera o padding de baixo para a legenda controlar o espaço */
+    border-radius: 4px;
+    box-shadow: 0px 8px 22px rgba(0, 0, 0, 0.12);
+    border: 1px solid #f0e6e6;
+    box-sizing: border-box;
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+}
+
+.polaroid .polaroid-data {
+    display: flex;
+    align-items: center;     /* Centraliza na vertical */
+    justify-content: center; /* Centraliza na horizontal */
+    height: 54px;            /* Altura da faixa branca inferior */
+    margin: 0;
+    font-size: 1.15rem;      /* Aumenta o tamanho da fonte */
+    font-weight: 700;
+    color: #c21c15;
+    line-height: 1;
+}
+
+/* Leve inclinação alternada para dar cara de foto revelada */
+.polaroid:nth-child(odd) {
+    transform: rotate(-1.5deg);
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(1.5deg);
+}
+
+.polaroid:hover {
+    transform: rotate(0deg) scale(1.04);
+    box-shadow: 0px 12px 28px rgba(194, 28, 21, 0.18);
+    z-index: 2;
+}
+
+.polaroid img {
+    width: 100%;
+    aspect-ratio: 4 / 5; /* Proporção bonita para fotos de celular */
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+    background-color: #f7f0f0;
+}
+
+.polaroid figcaption {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.35;
+}
+
+/* Celular */
+@media (max-width: 600px) {
+
+    #Galeria {
+        width: 100%;
+        padding: 3em 20px 4em 20px;
     }
 
-    #Home button{
-        padding: 10px;
-    }
-}
-
-@media (min-width: 510px) and (max-width: 767px){
-    #Home{
-        height: 60vh;
+    .galeria-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 16px;
     }
 
-    #Home button{
-        padding: 15px;
-    }
-}
-
-@media (min-width: 768px) and (max-width: 968px){
-    #Home{
-        height: 80vh;
+    .polaroid {
+        padding: 8px 8px 14px 8px;
     }
 
-    #Home button{
-        padding: 18px;
+    .polaroid figcaption {
+        font-size: 0.85rem;
     }
 }
 

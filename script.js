@@ -1,54 +1,58 @@
-// CARROSSEL DINÂMICO
-const totalFotos = 24;
-const ordemFotos = [1, ...Array.from({ length: totalFotos - 1 }, (_, i) => totalFotos - i)];
+function renderizarGaleriaAno(ano) {
+    const grid = document.getElementById("galeria-grid");
+    if (!grid || !fotosPorAno[ano]) return;
 
-let indice = 0;
+    grid.innerHTML = fotosPorAno[ano].map(foto => `
+        <figure class="polaroid">
+            <img src="${foto.src}" alt="${foto.data}" loading="lazy" decoding="async">
+            <figcaption class="polaroid-data">${foto.data}</figcaption>
+        </figure>
+    `).join("");
+}
 
-function renderizarCarrossel() {
-    const container = document.getElementById("carrossel-container");
-    if (!container) return;
+function inicializarAbasGaleria() {
+    const botoes = document.querySelectorAll(".galeria-tab");
+    if (!botoes.length) return;
 
-    const fragment = document.createDocumentFragment();
+    botoes.forEach(botao => {
+        botao.addEventListener("click", () => {
+            botoes.forEach(b => {
+                b.classList.remove("ativa");
+                b.setAttribute("aria-selected", "false");
+            });
 
-    ordemFotos.forEach((numero, idx) => {
-        const slide = document.createElement("div");
-        slide.className = "carrossel-slide";
-
-        const img = document.createElement("img");
-        img.src = `img/${numero}.png`;
-        img.alt = `Imagem ${idx + 1}`;
-        img.loading = idx === 0 ? "eager" : "lazy";
-
-        slide.appendChild(img);
-        fragment.appendChild(slide);
+            botao.classList.add("ativa");
+            botao.setAttribute("aria-selected", "true");
+            renderizarGaleriaAno(botao.dataset.ano);
+        });
     });
 
-    container.appendChild(fragment);
+    // Carrega o primeiro ano (2023) ao abrir o site
+    renderizarGaleriaAno("2023");
 }
 
-function atualizarCarrossel() {
-    const container = document.getElementById("carrossel-container");
-    if (!container) return;
-    container.style.transform = `translateX(-${indice * 100}%)`;
+inicializarAbasGaleria();
+
+// SEÇÃO HOME — CARTA 3D INTERATIVA
+function inicializarCartaHome() {
+    const carta = document.getElementById("carta-home");
+    if (!carta) return;
+
+    const alternarCarta = () => {
+        const estaVirada = carta.classList.toggle("virada");
+        carta.setAttribute("aria-pressed", estaVirada);
+    };
+
+    carta.addEventListener("click", alternarCarta);
+    carta.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            alternarCarta();
+        }
+    });
 }
 
-function moverSlide(direcao) {
-    const totalSlides = ordemFotos.length;
-    if (totalSlides === 0) return;
-
-    indice = (indice + direcao + totalSlides) % totalSlides;
-    atualizarCarrossel();
-    reiniciarTransicaoAutomatica();
-}
-
-let intervaloCarrossel = setInterval(() => moverSlide(1), 5000);
-
-function reiniciarTransicaoAutomatica() {
-    clearInterval(intervaloCarrossel);
-    intervaloCarrossel = setInterval(() => moverSlide(1), 5000);
-}
-
-renderizarCarrossel();
+inicializarCartaHome();
 
 // CONTADOR DE TEMPO JUNTOS
 function calcularTempo() {

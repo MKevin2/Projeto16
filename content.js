@@ -1,3 +1,63 @@
+// POLAROIDS
+const fotosPorAno = {
+    2023: [
+        { src: "img/2023/0.webp", data: "Janeiro de 2023" },
+        { src: "img/2023/1.webp", data: "Fevereiro de 2023" },
+        { src: "img/2023/2.webp", data: "Março de 2023" },
+        { src: "img/2023/3.webp", data: "Abril de 2023" },
+        { src: "img/2023/4.webp", data: "Maio de 2023" },
+        { src: "img/2023/5.webp", data: "Junho de 2023" },
+        { src: "img/2023/6.webp", data: "Julho de 2023" },
+        { src: "img/2023/7.webp", data: "Agosto de 2023" },
+        { src: "img/2023/8.webp", data: "Setembro de 2023" },
+        { src: "img/2023/9.webp", data: "Outubro de 2023" },
+        { src: "img/2023/10.webp", data: "Novembro de 2023" },
+        { src: "img/2023/11.webp", data: "Dezembro de 2023" },
+    ],
+    2024: [
+        { src: "img/2023/12.webp", data: "Janeiro de 2024" },
+        { src: "img/2024/1.webp", data: "Fevereiro de 2024" },
+        { src: "img/2024/2.webp", data: "Março de 2024" },
+        { src: "img/2024/3.webp", data: "Abril de 2024" },
+        { src: "img/2024/4.webp", data: "Maio de 2024" },
+        { src: "img/2024/5.webp", data: "Junho de 2024" },
+        { src: "img/2024/6.webp", data: "Julho de 2024" },
+        { src: "img/2024/7.webp", data: "Agosto de 2024" },
+        { src: "img/2024/8.webp", data: "Setembro de 2024" },
+        { src: "img/2024/9.webp", data: "Outubro de 2024" },
+        { src: "img/2024/10.webp", data: "Novembro de 2024" },
+        { src: "img/2024/11.webp", data: "Dezembro de 2024" }
+    ],
+    2025: [
+        { src: "img/2024/12.webp", data: "Janeiro de 2025" },
+        { src: "img/2025/1.webp", data: "Fevereiro de 2025" },
+        { src: "img/2025/2.webp", data: "Março de 2025" },
+        { src: "img/2025/3.webp", data: "Abril de 2025" },
+        { src: "img/2025/4.webp", data: "Maio de 2025" },
+        { src: "img/2025/5.webp", data: "Junho de 2025" },
+        { src: "img/2025/6.webp", data: "Julho de 2025" },
+        { src: "img/2025/7.webp", data: "Agosto de 2025" },
+        { src: "img/2025/8.webp", data: "Setembro de 2025" },
+        { src: "img/2025/9.webp", data: "Outubro de 2025" },
+        { src: "img/2025/10.webp", data: "Novembro de 2025" },
+        { src: "img/2025/11.webp", data: "Dezembro de 2025" },
+    ],
+    2026: [
+        { src: "img/2025/12.webp", data: "Janeiro de 2026" },
+        { src: "img/2026/1.webp", data: "Fevereiro de 2026" },
+        { src: "img/2026/2.webp", data: "Março de 2026" },
+        { src: "img/2026/3.webp", data: "Abril de 2026" },
+        { src: "img/2026/4.webp", data: "Maio de 2026" },
+        { src: "img/2026/5.webp", data: "Junho de 2026" },
+        { src: "img/2026/6.webp", data: "Julho de 2026" },
+        { src: "img/2026/7.webp", data: "Agosto de 2026" },
+        { src: "img/2026/8.webp", data: "Setembro de 2026" },
+        { src: "img/2026/9.webp", data: "Outubro de 2026" },
+        { src: "img/2026/10.webp", data: "Novembro de 2026" },
+        { src: "img/2026/11.webp", data: "Dezembro de 2026" }
+    ]
+};
+
 // CÁPSULA DO TEMPO 
 const declaracoesAnuais = [
     {
